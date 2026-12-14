@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172233">
+    <title>LeadPredictor Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar" aria-labelledby="app-title">
+        <a class="brand" href="#" aria-label="LeadPredictor home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span id="app-title">LeadPredictor</span>
+        </a>
+
+        <form class="campaign-form" id="campaign-form">
+          <div class="field">
+            <label for="language">Language</label>
+            <select id="language" name="language">
+              <option value="en">🇺🇸 English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency" name="currency">
+              <option value="USD">$ US Dollar</option>
+              <option value="EUR">€ Euro</option>
+              <option value="GBP">£ Pound Sterling</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="campaign-start">Campaign Start</label>
+            <input id="campaign-start" name="campaign-start" type="date" value="2026-05-08">
+          </div>
+
+          <div class="field">
+            <label for="campaign-end">Campaign End</label>
+            <input id="campaign-end" name="campaign-end" type="date" value="2026-11-04">
+          </div>
+
+          <div class="field">
+            <label for="total-revenue">Total Revenue</label>
+            <input
+              id="total-revenue"
+              name="total-revenue"
+              type="number"
+              min="0"
+              step="any"
+              value="10000"
+              inputmode="decimal"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="average-order-value">Avg. Order Value</label>
+            <input
+              id="average-order-value"
+              name="average-order-value"
+              type="number"
+              min="0.01"
+              step="any"
+              value="1000"
+              inputmode="decimal"
+              required
+            >
+          </div>
+        </form>
+      </aside>
+
+      <main class="main-content">
+        <section class="overview panel" aria-label="Forecast overview">
+          <div class="chart-section">
+            <h1 class="visually-hidden">Campaign Forecast</h1>
+            <ul class="chart" aria-label="Forecast results chart">
+              <li class="chart-row">
+                <span class="chart-label">Prospects</span>
+                <div
+                  class="chart-track"
+                  role="progressbar"
+                  aria-label="Prospects"
+                  aria-valuemin="0"
+                  aria-valuemax="125"
+                  aria-valuenow="125"
+                >
+                  <span class="chart-bar prospects-bar" id="prospects-bar"></span>
+                </div>
+                <span class="chart-value" id="prospects-chart-value">125</span>
+              </li>
+              <li class="chart-row">
+                <span class="chart-label">Leads</span>
+                <div
+                  class="chart-track"
+                  role="progressbar"
+                  aria-label="Leads"
+                  aria-valuemin="0"
+                  aria-valuemax="125"
+                  aria-valuenow="25"
+                >
+                  <span class="chart-bar leads-bar" id="leads-bar"></span>
+                </div>
+                <span class="chart-value" id="leads-chart-value">25</span>
+              </li>
+              <li class="chart-row">
+                <span class="chart-label">Customers</span>
+                <div
+                  class="chart-track"
+                  role="progressbar"
+                  aria-label="Customers"
+                  aria-valuemin="0"
+                  aria-valuemax="125"
+                  aria-valuenow="10"
+                >
+                  <span class="chart-bar customers-bar" id="customers-bar"></span>
+                </div>
+                <span class="chart-value" id="customers-chart-value">10</span>
+              </li>
+            </ul>
+          </div>
+
+          <section class="metrics" aria-label="Forecast totals">
+            <article class="metric-card">
+              <div class="metric-heading">
+                <span class="metric-icon" aria-hidden="true">▰</span>
+                <h2>Prospects</h2>
+                <span class="metric-share" id="prospects-share">100%</span>
+              </div>
+              <p class="metric-value" id="prospects-value" aria-live="polite">125</p>
+              <div class="share-track" aria-hidden="true">
+                <span class="share-fill" id="prospects-share-fill"></span>
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-heading">
+                <span class="metric-icon" aria-hidden="true">♟</span>
+                <h2>Leads</h2>
+                <span class="metric-share" id="leads-share">20%</span>
+              </div>
+              <p class="metric-value" id="leads-value" aria-live="polite">25</p>
+              <div class="share-track" aria-hidden="true">
+                <span class="share-fill" id="leads-share-fill"></span>
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-heading">
+                <span class="metric-icon" aria-hidden="true">★</span>
+                <h2>Customers</h2>
+                <span class="metric-share" id="customers-share">40%</span>
+              </div>
+              <p class="metric-value" id="customers-value" aria-live="polite">10</p>
+              <div class="share-track" aria-hidden="true">
+                <span class="share-fill" id="customers-share-fill"></span>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="response-rates panel" aria-label="Response Rates">
+          <div class="rate-control">
+            <div class="rate-label-row">
+              <label for="lead-response-rate">Lead Response Rate</label>
+            </div>
+            <input
+              id="lead-response-rate"
+              name="lead-response-rate"
+              type="range"
+              min="1"
+              max="100"
+              step="1"
+              value="40"
+            >
+            <output class="rate-value" id="lead-response-output" for="lead-response-rate">40%</output>
+          </div>
+
+          <div class="rate-control">
+            <div class="rate-label-row">
+              <label for="prospect-response-rate">Prospect Response Rate</label>
+            </div>
+            <input
+              id="prospect-response-rate"
+              name="prospect-response-rate"
+              type="range"
+              min="1"
+              max="100"
+              step="1"
+              value="20"
+            >
+            <output class="rate-value" id="prospect-response-output" for="prospect-response-rate">20%</output>
+          </div>
+
+          <p class="validation-message" id="validation-message" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
