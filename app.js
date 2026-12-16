@@ -134,3 +134,10 @@ leadRateInput.addEventListener("input", updateForecast);
 prospectRateInput.addEventListener("input", updateForecast);
 
 updateForecast();
+campaignForm.addEventListener("reset", () => {
+  setTimeout(() => {
+    leadRateInput.value = "40";
+    prospectRateInput.value = "20";
+    updateForecast();
+  }, 0);
+});
