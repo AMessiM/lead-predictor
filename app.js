@@ -4,7 +4,8 @@ const orderValueInput = document.querySelector("#average-order-value");
 const leadRateInput = document.querySelector("#lead-response-rate");
 const prospectRateInput = document.querySelector("#prospect-response-rate");
 const validationMessage = document.querySelector("#validation-message");
-
+const campaignStartInput = document.querySelector("#campaign-start");
+const campaignEndInput = document.querySelector("#campaign-end");
 const numberFormatter = new Intl.NumberFormat(undefined, {
   maximumFractionDigits: 2,
 });
@@ -17,7 +18,24 @@ function setMetric(id, value) {
   document.querySelector(`#${id}-value`).textContent = formatNumber(value);
   document.querySelector(`#${id}-chart-value`).textContent = formatNumber(value);
 }
+function validateCampaignDates() {
+  const startDate = campaignStartInput.value;
+  const endDate = campaignEndInput.value;
 
+  campaignEndInput.min = startDate;
+
+  if (startDate && endDate && endDate < startDate) {
+    campaignEndInput.setCustomValidity(
+      "Campaign end date must be on or after the start date."
+    );
+    validationMessage.textContent =
+      "Campaign end date must be on or after the start date.";
+    return false;
+  }
+
+  campaignEndInput.setCustomValidity("");
+  return true;
+}
 function clearMetrics() {
   ["prospects", "leads", "customers"].forEach((name) => {
     document.querySelector(`#${name}-value`).textContent = "—";
@@ -71,7 +89,10 @@ function updateRateOutput(input, output) {
 function updateForecast() {
   updateRateOutput(leadRateInput, document.querySelector("#lead-response-output"));
   updateRateOutput(prospectRateInput, document.querySelector("#prospect-response-output"));
-
+if (!validateCampaignDates()) {
+  clearMetrics();
+  return;
+}
   const revenue = revenueInput.value.trim() === "" ? NaN : Number(revenueInput.value);
   const averageOrderValue = orderValueInput.value.trim() === "" ? NaN : Number(orderValueInput.value);
 
