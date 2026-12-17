@@ -1,17 +1,17 @@
 const campaignForm = document.querySelector("#campaign-form");
 const revenueInput = document.querySelector("#total-revenue");
 const orderValueInput = document.querySelector("#average-order-value");
+const currencyInput = document.querySelector("#currency");
 const leadRateInput = document.querySelector("#lead-response-rate");
 const prospectRateInput = document.querySelector("#prospect-response-rate");
 const validationMessage = document.querySelector("#validation-message");
 const campaignStartInput = document.querySelector("#campaign-start");
 const campaignEndInput = document.querySelector("#campaign-end");
-const numberFormatter = new Intl.NumberFormat(undefined, {
-  maximumFractionDigits: 2,
-});
-
+const currencyCodeOutputs = document.querySelectorAll(".currency-code");
 function formatNumber(value) {
-  return numberFormatter.format(value);
+  return new Intl.NumberFormat(undefined, {
+    maximumFractionDigits: 2,
+  }).format(value);
 }
 
 function setMetric(id, value) {
@@ -132,7 +132,11 @@ campaignForm.addEventListener("input", updateForecast);
 campaignForm.addEventListener("submit", (event) => event.preventDefault());
 leadRateInput.addEventListener("input", updateForecast);
 prospectRateInput.addEventListener("input", updateForecast);
-
+function updateCurrencyLabels() {
+  currencyCodeOutputs.forEach((output) => {
+    output.textContent = currencyInput.value;
+  });
+}
 updateForecast();
 campaignForm.addEventListener("reset", () => {
   setTimeout(() => {
@@ -141,3 +145,5 @@ campaignForm.addEventListener("reset", () => {
     updateForecast();
   }, 0);
 });
+currencyInput.addEventListener("change", updateCurrencyLabels);
+updateCurrencyLabels();
